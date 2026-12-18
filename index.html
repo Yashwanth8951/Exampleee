@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HostelCare - Hostel Complaint Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">🏠 Hostel<span>Care</span></a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#complaint">Complaint</a>
+        <a href="#track">Track</a>
+        <a href="#admin">Warden</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>Facing a problem in your hostel?</h1>
+      <p>Report water, electricity, cleaning, internet or any other issue. The warden will see it and update you.</p>
+      <a href="#complaint" class="btn btn-light">Submit a Complaint</a>
+      <div class="stats">
+        <div><strong id="statTotal">0</strong><span>Total</span></div>
+        <div><strong id="statPending">0</strong><span>Pending</span></div>
+        <div><strong id="statProgress">0</strong><span>In Progress</span></div>
+        <div><strong id="statResolved">0</strong><span>Resolved</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="complaint" class="section">
+    <div class="container">
+      <h2>Submit a Complaint</h2>
+      <form id="complaintForm" class="card form" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">Student Name *</label>
+            <input type="text" id="name" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="roll">Roll Number *</label>
+            <input type="text" id="roll" placeholder="e.g. 21CS045" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="block">Hostel Block *</label>
+            <select id="block" required>
+              <option value="">Select block</option>
+              <option>Block A</option>
+              <option>Block B</option>
+              <option>Block C</option>
+              <option>Block D</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="room">Room Number *</label>
+            <input type="text" id="room" placeholder="e.g. 204" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="category">Issue Type *</label>
+            <select id="category" required>
+              <option value="">Select issue</option>
+              <option>💧 Water Problem</option>
+              <option>⚡ Electricity</option>
+              <option>🧹 Cleaning / Hygiene</option>
+              <option>🍽️ Mess / Food</option>
+              <option>📶 Wi-Fi / Internet</option>
+              <option>🛏️ Furniture / Room</option>
+              <option>🔒 Security</option>
+              <option>📝 Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priority">Priority *</label>
+            <select id="priority" required>
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Describe the problem *</label>
+          <textarea id="description" rows="4" placeholder="Explain what is wrong, since when, and any details..." required></textarea>
+        </div>
+        <p id="formError" class="error" hidden></p>
+        <button type="submit" class="btn btn-primary">Submit Complaint</button>
+      </form>
+      <div id="successBox" class="success" hidden></div>
+    </div>
+  </section>
+
+  <section id="track" class="section alt">
+    <div class="container">
+      <h2>Track Your Complaints</h2>
+      <div class="card search-bar">
+        <input type="text" id="trackInput" placeholder="Enter your roll number or complaint ID">
+        <button id="trackBtn" class="btn btn-primary">Search</button>
+      </div>
+      <div id="trackResults" class="list"></div>
+    </div>
+  </section>
+
+  <section id="admin" class="section">
+    <div class="container">
+      <h2>Warden Dashboard</h2>
+      <div id="loginBox" class="card form narrow">
+        <p>Enter the warden password to manage complaints.</p>
+        <div class="field">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" placeholder="Password">
+        </div>
+        <p id="loginError" class="error" hidden>Wrong password.</p>
+        <button id="loginBtn" class="btn btn-primary">Login</button>
+        <small class="hint">Demo password: <code>warden123</code></small>
+      </div>
+
+      <div id="adminPanel" hidden>
+        <div class="toolbar">
+          <select id="filterStatus">
+            <option value="">All Status</option>
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+          </select>
+          <select id="filterCategory">
+            <option value="">All Issues</option>
+          </select>
+          <input type="text" id="filterSearch" placeholder="Search name, room, ID...">
+          <button id="logoutBtn" class="btn btn-outline">Logout</button>
+        </div>
+        <div id="adminList" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> HostelCare · Hostel Complaint Management System</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
